@@ -1,5 +1,6 @@
 from format_model import YtdlpFormat
 import os
+import sys
 import shutil
 import subprocess
 from datetime import datetime
@@ -103,6 +104,11 @@ class DownloadEngine:
             output_file = os.path.join( self.temp_dir, output_temp_filename )
             # Common desktop header to prevent basic server blocking
             headers = "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\n"
+
+            # Define the creation flag cleanly for Windows
+            creation_flags = 0
+            if sys.platform.startswith('win32'):
+                creation_flags = subprocess.CREATE_NO_WINDOW
             
             cmd = [
                 ffmpeg_exe, '-y',
@@ -121,8 +127,9 @@ class DownloadEngine:
                     cmd,
                     stdout=subprocess.PIPE,
                     stderr=subprocess.STDOUT, # Merge errors and standard output streams
-                    text=True,  # Returns strings instead of raw bytes
-                    bufsize=1   # Line-buffered for instantaneous stream read
+                    text=True,      # Returns strings instead of raw bytes
+                    bufsize=1,      # Line-buffered for instantaneous stream read
+                    creationflags=creation_flags
                 )
 
                 # Show subprocess logs to GUI logs
