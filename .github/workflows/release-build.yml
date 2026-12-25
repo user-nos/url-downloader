@@ -32,14 +32,14 @@ jobs:
     name: Build & Pack on ${{ matrix.os }}
     strategy:
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
         include:
           - os: windows-latest
             asset_separator: ";"
             archive_name: "MediaDownloader-Windows.zip"
-          - os: macos-latest
-            asset_separator: ":"
-            archive_name: "MediaDownloader-MacOS.zip"
+          # - os: macos-latest
+          #   asset_separator: ":"
+          #   archive_name: "MediaDownloader-MacOS.zip"
           - os: ubuntu-latest
             asset_separator: ":"
             archive_name: "MediaDownloader-Linux.tar.gz"
@@ -90,11 +90,11 @@ jobs:
       if: matrix.os == 'windows-latest'
       run: Compress-Archive -Path dist/MediaDownloader/* -DestinationPath ${{ matrix.archive_name }}
 
-    - name: Compress Build Folder into ZIP (Mac)
-      if: matrix.os == 'macos-latest'
-      run: |
-        cd dist/MediaDownloader
-        zip -r ../../${{ matrix.archive_name }} .
+    # - name: Compress Build Folder into ZIP (Mac)
+    #   if: matrix.os == 'macos-latest'
+    #   run: |
+    #     cd dist/MediaDownloader
+    #     zip -r ../../${{ matrix.archive_name }} .
 
     - name: Compress Build Folder into TAR.GZ (Linux)
       if: matrix.os == 'ubuntu-latest'
@@ -122,10 +122,10 @@ jobs:
       with:
         name: MediaDownloader-Windows.zip
 
-    - name: Download MacOS ZIP
-      uses: actions/download-artifact@v8
-      with:
-        name: MediaDownloader-MacOS.zip
+    # - name: Download MacOS ZIP
+    #   uses: actions/download-artifact@v8
+    #   with:
+    #     name: MediaDownloader-MacOS.zip
 
     - name: Download Linux TAR.GZ
       uses: actions/download-artifact@v8
@@ -142,5 +142,4 @@ jobs:
         prerelease: ${{ github.event.inputs.is_prerelease }}
         files: |
           MediaDownloader-Windows.zip
-          MediaDownloader-MacOS.zip
           MediaDownloader-Linux.tar.gz
